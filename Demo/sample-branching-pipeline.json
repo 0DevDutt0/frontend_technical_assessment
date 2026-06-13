@@ -1,0 +1,102 @@
+{
+  "description": "Branching pipeline using Filter: passed data goes through LLM, failed data goes through Text. Both converge at Merge before Output.",
+  "nodes": [
+    {
+      "id": "customInput-1",
+      "type": "customInput",
+      "position": { "x": 60, "y": 280 },
+      "data": { "id": "customInput-1", "nodeType": "customInput" }
+    },
+    {
+      "id": "filter-1",
+      "type": "filter",
+      "position": { "x": 320, "y": 240 },
+      "data": { "id": "filter-1", "nodeType": "filter", "condition": "value !== null" }
+    },
+    {
+      "id": "llm-1",
+      "type": "llm",
+      "position": { "x": 580, "y": 140 },
+      "data": { "id": "llm-1", "nodeType": "llm" }
+    },
+    {
+      "id": "text-1",
+      "type": "text",
+      "position": { "x": 580, "y": 360 },
+      "data": { "id": "text-1", "nodeType": "text", "text": "No valid input received." }
+    },
+    {
+      "id": "merge-1",
+      "type": "merge",
+      "position": { "x": 840, "y": 260 },
+      "data": { "id": "merge-1", "nodeType": "merge" }
+    },
+    {
+      "id": "customOutput-1",
+      "type": "customOutput",
+      "position": { "x": 1080, "y": 280 },
+      "data": { "id": "customOutput-1", "nodeType": "customOutput" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "customInput-1",
+      "sourceHandle": "customInput-1-value",
+      "target": "filter-1",
+      "targetHandle": "filter-1-data",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-2",
+      "source": "filter-1",
+      "sourceHandle": "filter-1-passed",
+      "target": "llm-1",
+      "targetHandle": "llm-1-prompt",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-3",
+      "source": "filter-1",
+      "sourceHandle": "filter-1-failed",
+      "target": "text-1",
+      "targetHandle": "text-1-output",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-4",
+      "source": "llm-1",
+      "sourceHandle": "llm-1-response",
+      "target": "merge-1",
+      "targetHandle": "merge-1-a",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-5",
+      "source": "text-1",
+      "sourceHandle": "text-1-output",
+      "target": "merge-1",
+      "targetHandle": "merge-1-b",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-6",
+      "source": "merge-1",
+      "sourceHandle": "merge-1-merged",
+      "target": "customOutput-1",
+      "targetHandle": "customOutput-1-value",
+      "type": "smoothstep",
+      "animated": true
+    }
+  ],
+  "expected_response": {
+    "num_nodes": 6,
+    "num_edges": 6,
+    "is_dag": true
+  }
+}

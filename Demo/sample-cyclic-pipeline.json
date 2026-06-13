@@ -1,0 +1,72 @@
+{
+  "description": "Pipeline with a cycle: LLM-A feeds LLM-B, which feeds back into LLM-A. Not a DAG.",
+  "nodes": [
+    {
+      "id": "customInput-1",
+      "type": "customInput",
+      "position": { "x": 60, "y": 260 },
+      "data": { "id": "customInput-1", "nodeType": "customInput" }
+    },
+    {
+      "id": "llm-1",
+      "type": "llm",
+      "position": { "x": 340, "y": 200 },
+      "data": { "id": "llm-1", "nodeType": "llm" }
+    },
+    {
+      "id": "llm-2",
+      "type": "llm",
+      "position": { "x": 620, "y": 200 },
+      "data": { "id": "llm-2", "nodeType": "llm" }
+    },
+    {
+      "id": "customOutput-1",
+      "type": "customOutput",
+      "position": { "x": 900, "y": 260 },
+      "data": { "id": "customOutput-1", "nodeType": "customOutput" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "customInput-1",
+      "sourceHandle": "customInput-1-value",
+      "target": "llm-1",
+      "targetHandle": "llm-1-prompt",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-2",
+      "source": "llm-1",
+      "sourceHandle": "llm-1-response",
+      "target": "llm-2",
+      "targetHandle": "llm-2-prompt",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-3",
+      "source": "llm-2",
+      "sourceHandle": "llm-2-response",
+      "target": "customOutput-1",
+      "targetHandle": "customOutput-1-value",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-4-cycle",
+      "source": "llm-2",
+      "sourceHandle": "llm-2-response",
+      "target": "llm-1",
+      "targetHandle": "llm-1-system",
+      "type": "smoothstep",
+      "animated": true
+    }
+  ],
+  "expected_response": {
+    "num_nodes": 4,
+    "num_edges": 4,
+    "is_dag": false
+  }
+}

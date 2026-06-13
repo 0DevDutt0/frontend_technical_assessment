@@ -1,0 +1,82 @@
+{
+  "description": "Text node with {{name}} and {{query}} variables. Two inputs feed into the template, then to LLM and Output.",
+  "nodes": [
+    {
+      "id": "customInput-1",
+      "type": "customInput",
+      "position": { "x": 60, "y": 160 },
+      "data": { "id": "customInput-1", "nodeType": "customInput", "inputName": "name" }
+    },
+    {
+      "id": "customInput-2",
+      "type": "customInput",
+      "position": { "x": 60, "y": 320 },
+      "data": { "id": "customInput-2", "nodeType": "customInput", "inputName": "query" }
+    },
+    {
+      "id": "text-1",
+      "type": "text",
+      "position": { "x": 340, "y": 220 },
+      "data": {
+        "id": "text-1",
+        "nodeType": "text",
+        "text": "Hello {{name}}, your query is {{query}}"
+      }
+    },
+    {
+      "id": "llm-1",
+      "type": "llm",
+      "position": { "x": 640, "y": 220 },
+      "data": { "id": "llm-1", "nodeType": "llm" }
+    },
+    {
+      "id": "customOutput-1",
+      "type": "customOutput",
+      "position": { "x": 920, "y": 220 },
+      "data": { "id": "customOutput-1", "nodeType": "customOutput" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "customInput-1",
+      "sourceHandle": "customInput-1-value",
+      "target": "text-1",
+      "targetHandle": "text-1-name",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-2",
+      "source": "customInput-2",
+      "sourceHandle": "customInput-2-value",
+      "target": "text-1",
+      "targetHandle": "text-1-query",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-3",
+      "source": "text-1",
+      "sourceHandle": "text-1-output",
+      "target": "llm-1",
+      "targetHandle": "llm-1-prompt",
+      "type": "smoothstep",
+      "animated": true
+    },
+    {
+      "id": "edge-4",
+      "source": "llm-1",
+      "sourceHandle": "llm-1-response",
+      "target": "customOutput-1",
+      "targetHandle": "customOutput-1-value",
+      "type": "smoothstep",
+      "animated": true
+    }
+  ],
+  "expected_response": {
+    "num_nodes": 5,
+    "num_edges": 4,
+    "is_dag": true
+  }
+}
